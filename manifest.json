@@ -3,17 +3,29 @@
   "name": "Gemini Open Migrator (Export & Import)",
   "version": "2.1",
   "description": "Export multi-turn chats from one Gemini account and recreate them in another account.",
+  "icons": {
+    "48": "logo.jpg",
+    "96": "logo.jpg",
+    "128": "logo.jpg"
+  },
   "browser_specific_settings": {
     "gecko": {
       "id": "gemini-open-migrator@local.dev",
-      "strict_min_version": "109.0"
+      "strict_min_version": "109.0",
+      "data_collection_permissions": {
+        "required": ["none"]
+      }
     }
   },
   "permissions": ["storage", "activeTab", "tabs"],
   "host_permissions": ["https://gemini.google.com/*"],
   "action": {
     "default_popup": "popup.html",
-    "default_title": "Gemini Open Migrator"
+    "default_title": "Gemini Open Migrator",
+    "default_icon": {
+      "48": "logo.jpg",
+      "96": "logo.jpg"
+    }
   },
   "content_scripts": [
     {
