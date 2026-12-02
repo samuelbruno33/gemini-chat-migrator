@@ -1,6 +1,6 @@
 # Gemini Open Migrator
 
-A 100% local, open-source Firefox extension (Manifest V3) to export multi-turn conversations from one Google Gemini account and recreate them in another account—without relying on flat Google Takeout exports.
+A 100% local, open-source Firefox extension (Manifest V3) to export multi-turn conversations from one Google Gemini account and recreate them in another account, without relying on flat Google Takeout exports.
 
 ## Features
 
