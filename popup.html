@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Gemini Open Migrator</title>
+  <style>
+    body {
+      width: 350px;
+      font-family: system-ui, -apple-system, sans-serif;
+      padding: 14px;
+      color: #1f1f1f;
+      margin: 0 auto;
+    }
+    body.full-tab {
+      max-width: 460px;
+      width: auto;
+      padding-top: 32px;
+    }
+    h3 { margin: 0 0 12px; font-size: 16px; }
+    .box { border: 1px solid #dadce0; border-radius: 8px; padding: 12px; margin-bottom: 12px; background: #fff; }
+    .box-title { font-weight: 700; font-size: 11px; text-transform: uppercase; color: #5f6368; margin-bottom: 8px; letter-spacing: 0.4px; }
+    button {
+      width: 100%; padding: 9px 10px; border: none; border-radius: 6px;
+      font-weight: 600; cursor: pointer; margin-bottom: 6px; font-size: 13px;
+    }
+    .btn-primary { background: #1a73e8; color: white; }
+    .btn-primary:hover:not(:disabled) { background: #1557b0; }
+    .btn-secondary { background: #e8f0fe; color: #1967d2; }
+    .btn-secondary:hover:not(:disabled) { background: #d2e3fc; }
+    .btn-danger { background: #d93025; color: white; }
+    .btn-ghost { background: #f1f3f4; color: #444; margin-top: 8px; font-size: 12px; }
+    .btn-ghost:hover:not(:disabled) { background: #e2e5e9; }
+    button:disabled { background: #e0e0e0; color: #888; cursor: not-allowed; }
+    .file-label {
+      display: block;
+      font-size: 12px;
+      color: #5f6368;
+      margin-bottom: 8px;
+    }
+    .option-row {
+      display: flex; align-items: center; gap: 6px;
+      font-size: 12px; color: #333; margin: 6px 0 10px; cursor: pointer;
+    }
+    #status { font-size: 12px; color: #333; background: #f1f3f4; padding: 10px; border-radius: 6px; line-height: 1.4; }
+  </style>
+</head>
+<body>
+  <h3>Gemini Open Migrator</h3>
+
+  <div class="box">
+    <div class="box-title">1. Source Account (Export)</div>
+    <button id="exportBtn" class="btn-primary">Extract All Chats from This Account</button>
+    <button id="downloadBtn" class="btn-secondary" disabled>Download Backup JSON (0 chats)</button>
+  </div>
+
+  <div class="box">
+    <div class="box-title">2. Target Account (Import)</div>
+    <button id="loadFileBtn" class="btn-secondary">Load Backup JSON File...</button>
+    <input type="file" id="fileInput" accept=".json,application/json" style="display:none;" />
+    <div id="loadedFileInfo" class="file-label">No backup file loaded yet.</div>
+
+    <label class="option-row">
+      <input type="checkbox" id="splitLongChats" checked />
+      Split long chats into multiple parts (full context)
+    </label>
+
+    <button id="importBtn" class="btn-primary" disabled>Import Chats to Target Account</button>
+    <button id="stopBtn" class="btn-danger" style="display:none;">Stop Operation</button>
+  </div>
+
+  <div id="status">Open <b>gemini.google.com</b> and choose an action.</div>
+  <button id="clearBtn" class="btn-ghost">Clear Extension Storage</button>
+
+  <script src="popup.js"></script>
+</body>
+</html>
